@@ -1,0 +1,34 @@
+{
+  "algorithm": "AES-192-CTR",
+  "type": "block",
+  "test_vectors": [
+    {
+      "id": "TV-0001",
+      "description": "Zero key, zero plaintext",
+      "key": "000000000000000000000000000000000000000000000000",
+      "plaintext": "00000000000000000000000000000000",
+      "mode": "CTR"
+    },
+    {
+      "id": "TV-0002",
+      "description": "All-ones key, zero plaintext",
+      "key": "ffffffffffffffffffffffffffffffffffffffffffffffff",
+      "plaintext": "00000000000000000000000000000000",
+      "mode": "CTR"
+    },
+    {
+      "id": "TV-0003",
+      "description": "Zero key, all-ones plaintext",
+      "key": "000000000000000000000000000000000000000000000000",
+      "plaintext": "ffffffffffffffffffffffffffffffff",
+      "mode": "CTR"
+    },
+    {
+      "id": "TV-0004",
+      "description": "Sequential key, sequential plaintext",
+      "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+      "plaintext": "000102030405060708090a0b0c0d0e0f",
+      "mode": "CTR"
+    }
+  ]
+}

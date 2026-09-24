@@ -1,0 +1,295 @@
+{
+  "algorithm": "ChaCha20-Poly1305",
+  "version": "1.0.0",
+  "generated": "2026-09-24T00:00:00Z",
+  "purpose": "Hostile test vectors covering adversarial conditions",
+  "categories": {
+    "malformed_input": [
+      {
+        "id": "chacha20-poly1305-hostile-001",
+        "description": "Truncated key (one byte short)",
+        "key": "00000000000000000000000000000000000000000000000000000000000000",
+        "expected": "REJECT_INVALID_KEY_LENGTH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-002",
+        "description": "Extended key (one byte extra)",
+        "key": "000000000000000000000000000000000000000000000000000000000000000000",
+        "expected": "REJECT_INVALID_KEY_LENGTH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-003",
+        "description": "Truncated nonce",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "0000000000000000000000",
+        "expected": "REJECT_INVALID_NONCE_LENGTH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-004",
+        "description": "Empty nonce",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "",
+        "expected": "REJECT_INVALID_NONCE_LENGTH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-005",
+        "description": "Truncated tag for verification",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "000000000000000000000000",
+        "tag": "000000000000000000000000000000",
+        "expected": "REJECT_INVALID_TAG_LENGTH"
+      }
+    ],
+    "boundary_conditions": [
+      {
+        "id": "chacha20-poly1305-hostile-010",
+        "description": "Zero-length plaintext with zero-length AAD",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "000000000000000000000000",
+        "aad": "",
+        "plaintext": "",
+        "expected": "VALID_EMPTY"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-011",
+        "description": "Maximum practical plaintext (2^20 bytes)",
+        "key": "0101010101010101010101010101010101010101010101010101010101010101",
+        "nonce": "010101010101010101010101",
+        "plaintext_length": 1048576,
+        "expected": "VALID_LARGE"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-012",
+        "description": "Nonce reuse with same key",
+        "key": "abababababababababababababababababababababababababababababababab",
+        "nonce_1": "010101010101010101010101",
+        "nonce_2": "010101010101010101010101",
+        "plaintext_1": "aabb",
+        "plaintext_2": "ccdd",
+        "expected": "WARNING_NONCE_REUSE"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-013",
+        "description": "All-0xFF key",
+        "key": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "nonce": "000000000000000000000000",
+        "plaintext": "0000",
+        "expected": "VALID"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-014",
+        "description": "All-0xFF nonce",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "ffffffffffffffffffffffff",
+        "plaintext": "0000",
+        "expected": "VALID"
+      }
+    ],
+    "known_attacks": [
+      {
+        "id": "chacha20-poly1305-hostile-020",
+        "description": "Nonce reuse key recovery attempt",
+        "attack": "nonce_reuse",
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nonce": "000000000000000000000000",
+        "plaintext_1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "plaintext_2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "expected": "DETECTED_NONCE_REUSE"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-021",
+        "description": "Tag forgery attempt with random tag",
+        "key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "nonce": "010101010101010101010101",
+        "forged_tag": "deadbeef000000000000000000000000",
+        "expected": "REJECT_FORGERY"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-022",
+        "description": "Bit-flip in ciphertext (should fail tag check)",
+        "key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "nonce": "020202020202020202020202",
+        "plaintext": "48656c6c6f",
+        "flip_position": 2,
+        "expected": "REJECT_MODIFIED_CIPHERTEXT"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-023",
+        "description": "Bit-flip in AAD (should fail tag check)",
+        "key": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "nonce": "030303030303030303030303",
+        "aad": "0102030405",
+        "plaintext": "test",
+        "flip_position_aad": 1,
+        "expected": "REJECT_MODIFIED_AAD"
+      }
+    ],
+    "related_keys": [
+      {
+        "id": "chacha20-poly1305-hostile-030",
+        "description": "Key differs by single bit (position 0)",
+        "key_1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "key_2": "0100000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "000000000000000000000000",
+        "plaintext": "aabbccdd",
+        "expected": "DIFFERENT_OUTPUT"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-031",
+        "description": "Key differs by single bit (last position)",
+        "key_1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "key_2": "0000000000000000000000000000000000000000000000000000000000000001",
+        "nonce": "000000000000000000000000",
+        "plaintext": "aabbccdd",
+        "expected": "DIFFERENT_OUTPUT"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-032",
+        "description": "Complementary keys",
+        "key_1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "key_2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "nonce": "000000000000000000000000",
+        "plaintext": "aabbccdd",
+        "expected": "DIFFERENT_OUTPUT"
+      }
+    ],
+    "chosen_input": [
+      {
+        "id": "chacha20-poly1305-hostile-040",
+        "description": "Plaintext is all zeros",
+        "key": "4242424242424242424242424242424242424242424242424242424242424242",
+        "nonce": "373737373737373737373737",
+        "plaintext": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "expected": "VALID"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-041",
+        "description": "Plaintext is all 0xFF",
+        "key": "4242424242424242424242424242424242424242424242424242424242424242",
+        "nonce": "373737373737373737373737",
+        "plaintext": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "expected": "VALID"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-042",
+        "description": "Alternating byte pattern",
+        "key": "4242424242424242424242424242424242424242424242424242424242424242",
+        "nonce": "373737373737373737373737",
+        "plaintext": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+        "expected": "VALID"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-043",
+        "description": "Sequential byte pattern 0x00..0xFF repeated",
+        "key": "4242424242424242424242424242424242424242424242424242424242424242",
+        "nonce": "373737373737373737373737",
+        "plaintext": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+        "expected": "VALID"
+      }
+    ],
+    "state_manipulation": [
+      {
+        "id": "chacha20-poly1305-hostile-050",
+        "description": "Encrypt then modify ciphertext byte",
+        "key": "1111111111111111111111111111111111111111111111111111111111111111",
+        "nonce": "222222222222222222222222",
+        "plaintext": "deadbeefcafebabe",
+        "modification": "flip_byte_at_0",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-051",
+        "description": "Encrypt then swap two ciphertext bytes",
+        "key": "1111111111111111111111111111111111111111111111111111111111111111",
+        "nonce": "222222222222222222222222",
+        "plaintext": "0102030405060708",
+        "modification": "swap_bytes_0_4",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-052",
+        "description": "Encrypt then truncate ciphertext",
+        "key": "1111111111111111111111111111111111111111111111111111111111111111",
+        "nonce": "222222222222222222222222",
+        "plaintext": "0102030405060708",
+        "modification": "truncate_last_4_bytes",
+        "expected": "DECRYPT_FAIL_OR_TRUNCATED"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-053",
+        "description": "Use tag from one message with different message",
+        "key": "3333333333333333333333333333333333333333333333333333333333333333",
+        "nonce": "444444444444444444444444",
+        "plaintext_1": "aaaa",
+        "plaintext_2": "bbbb",
+        "modification": "reuse_tag_from_msg1",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      }
+    ],
+    "resource_exhaustion": [
+      {
+        "id": "chacha20-poly1305-hostile-060",
+        "description": "Very large AAD (1MB)",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "000000000000000000000000",
+        "aad_length": 1048576,
+        "plaintext": "test",
+        "expected": "VALID_PERFORMANCE_TEST"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-061",
+        "description": "Repeated encrypt calls (10000 iterations)",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce_counter": true,
+        "iterations": 10000,
+        "expected": "NO_STATE_LEAKAGE"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-062",
+        "description": "Maximum nonce value",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "ffffffffffffffffffffffff",
+        "plaintext": "test",
+        "expected": "VALID"
+      }
+    ],
+    "protocol_violations": [
+      {
+        "id": "chacha20-poly1305-hostile-070",
+        "description": "Decrypt with wrong key",
+        "encrypt_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decrypt_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "nonce": "000000000000000000000000",
+        "plaintext": "secret",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-071",
+        "description": "Decrypt with wrong nonce",
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "encrypt_nonce": "010101010101010101010101",
+        "decrypt_nonce": "020202020202020202020202",
+        "plaintext": "secret",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-072",
+        "description": "Decrypt with swapped AAD",
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nonce": "000000000000000000000000",
+        "encrypt_aad": "original_aad",
+        "decrypt_aad": "modified_aad",
+        "plaintext": "secret",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "chacha20-poly1305-hostile-073",
+        "description": "Zero tag (all bytes zero)",
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nonce": "000000000000000000000000",
+        "tag": "00000000000000000000000000000000",
+        "expected": "REJECT_UNLESS_ACCIDENTAL_MATCH"
+      }
+    ]
+  }
+}

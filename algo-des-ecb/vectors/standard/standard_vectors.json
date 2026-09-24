@@ -1,0 +1,34 @@
+{
+  "algorithm": "DES-ECB",
+  "type": "block",
+  "test_vectors": [
+    {
+      "id": "TV-0001",
+      "description": "Zero key, zero plaintext",
+      "key": "0000000000000000",
+      "plaintext": "0000000000000000",
+      "mode": "ECB"
+    },
+    {
+      "id": "TV-0002",
+      "description": "All-ones key, zero plaintext",
+      "key": "ffffffffffffffff",
+      "plaintext": "0000000000000000",
+      "mode": "ECB"
+    },
+    {
+      "id": "TV-0003",
+      "description": "Zero key, all-ones plaintext",
+      "key": "0000000000000000",
+      "plaintext": "ffffffffffffffff",
+      "mode": "ECB"
+    },
+    {
+      "id": "TV-0004",
+      "description": "Sequential key, sequential plaintext",
+      "key": "0001020304050607",
+      "plaintext": "0001020304050607",
+      "mode": "ECB"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "algorithm": "aes-128-cfb",
+  "family": "CIPHER",
+  "generated_at": "2026-09-24T18:40:30Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": "128c38a0cfe74948fb2d9d3cea52445c3f920e8984350a560040c3b77f53bbe0",
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "node:crypto createCipheriv('aes128cfb')"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "aes/ctr crate"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "aes-128-cfb",
+    "family": "CIPHER",
+    "properties": {
+      "key_size_bits": 128,
+      "block_size_bits": 128,
+      "roundtrip_correctness": "decrypt(encrypt(pt)) = pt",
+      "avalanche_effect": "each key/bit change affects ~50% of ciphertext"
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "block_aligned_input": "input exactly fills blocks",
+    "non_block_aligned_input": "input requires padding",
+    "iv_reuse": "IV reuse breaks security for CBC/CTR",
+    "empty_plaintext": "valid for AEAD modes, produces tag only"
+  },
+  "performance_benchmarks": {
+    "throughput_mbps": "200+ for AES-256-GCM with AES-NI",
+    "latency_per_block_ns": "50-200 with hardware acceleration",
+    "memory_bytes": "256-1024 state",
+    "note": "Reference targets; actual performance varies by hardware"
+  },
+  "ground_truth_verified": true,
+  "verified_outputs": {
+    "python": "128c38a0cfe74948fb2d9d3cea52445c3f920e8984350a560040c3b77f53bbe0"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for GeMMS-2",
+  "message_hex": "74657374206d65737361676520666f722047654d4d532d32",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

@@ -1,0 +1,49 @@
+{
+  "algorithm": "aes-192-ocb",
+  "vector_count": 5,
+  "vectors": [
+    {
+      "category": "related_key",
+      "name": "weak_key_zeros",
+      "key": "0000000000000000000000000000000000000000000000000000000000000000",
+      "plaintext": "test",
+      "expected_behavior": "encrypt_successfully",
+      "description": "All-zero key"
+    },
+    {
+      "category": "related_key",
+      "name": "weak_key_ones",
+      "key": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "plaintext": "test",
+      "expected_behavior": "encrypt_successfully",
+      "description": "All-ones key"
+    },
+    {
+      "category": "known_attacks",
+      "name": "ecb_pattern",
+      "key": "secret",
+      "plaintext": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected_behavior": "no_pattern_leakage",
+      "description": "Repetitive plaintext in ECB"
+    },
+    {
+      "category": "known_attacks",
+      "name": "nonce_reuse",
+      "key": "secret",
+      "nonce": "000000000000000000000000",
+      "plaintext1": "message1",
+      "plaintext2": "message2",
+      "expected_behavior": "error_or_different",
+      "description": "Nonce reuse attempt"
+    },
+    {
+      "category": "known_attacks",
+      "name": "padding_oracle",
+      "key": "secret",
+      "ciphertext": "malformed_padding",
+      "expected_behavior": "error_not_oracle",
+      "description": "Padding oracle attempt"
+    }
+  ],
+  "generated_at": "2026-09-24T11:21:52.275924"
+}

@@ -1,0 +1,56 @@
+{
+  "algorithm": "ElGamal-1024",
+  "version": "1.0.0",
+  "generated": "2026-09-24T18:20:25.203464+00:00",
+  "type": "standard",
+  "testVectors": [
+    {
+      "id": "ElGamal-1024-STD-001",
+      "description": "Basic encrypt-decrypt cycle with minimal plaintext",
+      "plaintext": "0000000000000000",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ElGamal-1024-STD-002",
+      "description": "Encrypt-decrypt with maximum length plaintext",
+      "plaintext": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ElGamal-1024-STD-003",
+      "description": "Single byte plaintext",
+      "plaintext": "41",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ElGamal-1024-STD-004",
+      "description": "All-zeros plaintext",
+      "plaintext": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ElGamal-1024-STD-005",
+      "description": "All-ones plaintext",
+      "plaintext": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ElGamal-1024-STD-006",
+      "description": "Known answer test vector",
+      "plaintext": "48656c6c6f20576f726c64",
+      "expectedBehavior": "deterministic output for fixed key"
+    },
+    {
+      "id": "ElGamal-1024-STD-007",
+      "description": "Key validation - valid keypair",
+      "expectedBehavior": "validation passes"
+    },
+    {
+      "id": "ElGamal-1024-STD-008",
+      "description": "Multiple sequential encryptions",
+      "plaintext": "0102030405060708",
+      "iterations": 100,
+      "expectedBehavior": "all succeed"
+    }
+  ]
+}

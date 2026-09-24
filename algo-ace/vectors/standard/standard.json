@@ -1,0 +1,56 @@
+{
+  "algorithm": "ACE",
+  "version": "1.0.0",
+  "generated": "2026-09-24T18:24:01.262341+00:00",
+  "type": "standard",
+  "testVectors": [
+    {
+      "id": "ACE-STD-001",
+      "description": "Basic encrypt-decrypt cycle with minimal plaintext",
+      "plaintext": "0000000000000000",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ACE-STD-002",
+      "description": "Encrypt-decrypt with maximum length plaintext",
+      "plaintext": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ACE-STD-003",
+      "description": "Single byte plaintext",
+      "plaintext": "41",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ACE-STD-004",
+      "description": "All-zeros plaintext",
+      "plaintext": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ACE-STD-005",
+      "description": "All-ones plaintext",
+      "plaintext": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "ACE-STD-006",
+      "description": "Known answer test vector",
+      "plaintext": "48656c6c6f20576f726c64",
+      "expectedBehavior": "deterministic output for fixed key"
+    },
+    {
+      "id": "ACE-STD-007",
+      "description": "Key validation - valid keypair",
+      "expectedBehavior": "validation passes"
+    },
+    {
+      "id": "ACE-STD-008",
+      "description": "Multiple sequential encryptions",
+      "plaintext": "0102030405060708",
+      "iterations": 100,
+      "expectedBehavior": "all succeed"
+    }
+  ]
+}

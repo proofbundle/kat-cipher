@@ -1,0 +1,56 @@
+{
+  "algorithm": "PSEC",
+  "version": "1.0.0",
+  "generated": "2026-09-24T18:24:01.197975+00:00",
+  "type": "standard",
+  "testVectors": [
+    {
+      "id": "PSEC-STD-001",
+      "description": "Basic encrypt-decrypt cycle with minimal plaintext",
+      "plaintext": "0000000000000000",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "PSEC-STD-002",
+      "description": "Encrypt-decrypt with maximum length plaintext",
+      "plaintext": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "PSEC-STD-003",
+      "description": "Single byte plaintext",
+      "plaintext": "41",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "PSEC-STD-004",
+      "description": "All-zeros plaintext",
+      "plaintext": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "PSEC-STD-005",
+      "description": "All-ones plaintext",
+      "plaintext": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expectedBehavior": "successful encrypt and decrypt"
+    },
+    {
+      "id": "PSEC-STD-006",
+      "description": "Known answer test vector",
+      "plaintext": "48656c6c6f20576f726c64",
+      "expectedBehavior": "deterministic output for fixed key"
+    },
+    {
+      "id": "PSEC-STD-007",
+      "description": "Key validation - valid keypair",
+      "expectedBehavior": "validation passes"
+    },
+    {
+      "id": "PSEC-STD-008",
+      "description": "Multiple sequential encryptions",
+      "plaintext": "0102030405060708",
+      "iterations": 100,
+      "expectedBehavior": "all succeed"
+    }
+  ]
+}

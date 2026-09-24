@@ -1,0 +1,709 @@
+{
+  "algorithm": "RC2-OFB",
+  "type": "block",
+  "block_size_bits": 64,
+  "key_size_bits": 128,
+  "mode": "OFB",
+  "generated": "2026-09-24T18:14:29.238599Z",
+  "vectors": [
+    {
+      "id": "HV-0000",
+      "category": "malformed_input",
+      "description": "Input length 0 (block size is 8)",
+      "key": "00000000000000000000000000000000",
+      "input": "",
+      "expected_behavior": "reject_or_pad",
+      "security_relevance": "boundary between valid and invalid input lengths"
+    },
+    {
+      "id": "HV-0001",
+      "category": "malformed_input",
+      "description": "Input length 1 (block size is 8)",
+      "key": "00000000000000000000000000000000",
+      "input": "00",
+      "expected_behavior": "reject_or_pad",
+      "security_relevance": "boundary between valid and invalid input lengths"
+    },
+    {
+      "id": "HV-0002",
+      "category": "malformed_input",
+      "description": "Input length 7 (block size is 8)",
+      "key": "00000000000000000000000000000000",
+      "input": "00000000000000",
+      "expected_behavior": "reject_or_pad",
+      "security_relevance": "boundary between valid and invalid input lengths"
+    },
+    {
+      "id": "HV-0003",
+      "category": "malformed_input",
+      "description": "Input length 9 (block size is 8)",
+      "key": "00000000000000000000000000000000",
+      "input": "000000000000000000",
+      "expected_behavior": "reject_or_pad",
+      "security_relevance": "boundary between valid and invalid input lengths"
+    },
+    {
+      "id": "HV-0004",
+      "category": "malformed_input",
+      "description": "Input length 15 (block size is 8)",
+      "key": "00000000000000000000000000000000",
+      "input": "000000000000000000000000000000",
+      "expected_behavior": "reject_or_pad",
+      "security_relevance": "boundary between valid and invalid input lengths"
+    },
+    {
+      "id": "HV-0005",
+      "category": "boundary_condition",
+      "description": "All-00 block",
+      "key": "00000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "produce_valid_output",
+      "security_relevance": "extreme plaintext values"
+    },
+    {
+      "id": "HV-0006",
+      "category": "boundary_condition",
+      "description": "All-FF block",
+      "key": "ffffffffffffffffffffffffffffffff",
+      "input": "ffffffffffffffff",
+      "expected_behavior": "produce_valid_output",
+      "security_relevance": "extreme plaintext values"
+    },
+    {
+      "id": "HV-0007",
+      "category": "boundary_condition",
+      "description": "All-ones key with zero plaintext",
+      "key": "ffffffffffffffffffffffffffffffff",
+      "input": "0000000000000000",
+      "expected_behavior": "produce_valid_output",
+      "security_relevance": "maximum key value"
+    },
+    {
+      "id": "HV-0008",
+      "category": "related_key",
+      "description": "Single-bit flip at position 0",
+      "key": "01000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0009",
+      "category": "related_key",
+      "description": "Single-bit flip at position 1",
+      "key": "02000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0010",
+      "category": "related_key",
+      "description": "Single-bit flip at position 2",
+      "key": "04000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0011",
+      "category": "related_key",
+      "description": "Single-bit flip at position 3",
+      "key": "08000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0012",
+      "category": "related_key",
+      "description": "Single-bit flip at position 4",
+      "key": "10000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0013",
+      "category": "related_key",
+      "description": "Single-bit flip at position 5",
+      "key": "20000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0014",
+      "category": "related_key",
+      "description": "Single-bit flip at position 6",
+      "key": "40000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0015",
+      "category": "related_key",
+      "description": "Single-bit flip at position 7",
+      "key": "80000000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0016",
+      "category": "related_key",
+      "description": "Single-bit flip at position 8",
+      "key": "00010000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0017",
+      "category": "related_key",
+      "description": "Single-bit flip at position 9",
+      "key": "00020000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0018",
+      "category": "related_key",
+      "description": "Single-bit flip at position 10",
+      "key": "00040000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0019",
+      "category": "related_key",
+      "description": "Single-bit flip at position 11",
+      "key": "00080000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0020",
+      "category": "related_key",
+      "description": "Single-bit flip at position 12",
+      "key": "00100000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0021",
+      "category": "related_key",
+      "description": "Single-bit flip at position 13",
+      "key": "00200000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0022",
+      "category": "related_key",
+      "description": "Single-bit flip at position 14",
+      "key": "00400000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0023",
+      "category": "related_key",
+      "description": "Single-bit flip at position 15",
+      "key": "00800000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0024",
+      "category": "related_key",
+      "description": "Single-bit flip at position 16",
+      "key": "00000100000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0025",
+      "category": "related_key",
+      "description": "Single-bit flip at position 17",
+      "key": "00000200000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0026",
+      "category": "related_key",
+      "description": "Single-bit flip at position 18",
+      "key": "00000400000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0027",
+      "category": "related_key",
+      "description": "Single-bit flip at position 19",
+      "key": "00000800000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0028",
+      "category": "related_key",
+      "description": "Single-bit flip at position 20",
+      "key": "00001000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0029",
+      "category": "related_key",
+      "description": "Single-bit flip at position 21",
+      "key": "00002000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0030",
+      "category": "related_key",
+      "description": "Single-bit flip at position 22",
+      "key": "00004000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0031",
+      "category": "related_key",
+      "description": "Single-bit flip at position 23",
+      "key": "00008000000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0032",
+      "category": "related_key",
+      "description": "Single-bit flip at position 24",
+      "key": "00000001000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0033",
+      "category": "related_key",
+      "description": "Single-bit flip at position 25",
+      "key": "00000002000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0034",
+      "category": "related_key",
+      "description": "Single-bit flip at position 26",
+      "key": "00000004000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0035",
+      "category": "related_key",
+      "description": "Single-bit flip at position 27",
+      "key": "00000008000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0036",
+      "category": "related_key",
+      "description": "Single-bit flip at position 28",
+      "key": "00000010000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0037",
+      "category": "related_key",
+      "description": "Single-bit flip at position 29",
+      "key": "00000020000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0038",
+      "category": "related_key",
+      "description": "Single-bit flip at position 30",
+      "key": "00000040000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0039",
+      "category": "related_key",
+      "description": "Single-bit flip at position 31",
+      "key": "00000080000000000000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "differ_from_base_by_many_bits",
+      "security_relevance": "resistance to related-key attacks"
+    },
+    {
+      "id": "HV-0040",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 0",
+      "key": "00000000000000000000000000000000",
+      "input": "0100000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0041",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 1",
+      "key": "00000000000000000000000000000000",
+      "input": "0200000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0042",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 2",
+      "key": "00000000000000000000000000000000",
+      "input": "0400000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0043",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 3",
+      "key": "00000000000000000000000000000000",
+      "input": "0800000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0044",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 4",
+      "key": "00000000000000000000000000000000",
+      "input": "1000000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0045",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 5",
+      "key": "00000000000000000000000000000000",
+      "input": "2000000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0046",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 6",
+      "key": "00000000000000000000000000000000",
+      "input": "4000000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0047",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 7",
+      "key": "00000000000000000000000000000000",
+      "input": "8000000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0048",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 8",
+      "key": "00000000000000000000000000000000",
+      "input": "0001000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0049",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 9",
+      "key": "00000000000000000000000000000000",
+      "input": "0002000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0050",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 10",
+      "key": "00000000000000000000000000000000",
+      "input": "0004000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0051",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 11",
+      "key": "00000000000000000000000000000000",
+      "input": "0008000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0052",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 12",
+      "key": "00000000000000000000000000000000",
+      "input": "0010000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0053",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 13",
+      "key": "00000000000000000000000000000000",
+      "input": "0020000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0054",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 14",
+      "key": "00000000000000000000000000000000",
+      "input": "0040000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0055",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 15",
+      "key": "00000000000000000000000000000000",
+      "input": "0080000000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0056",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 16",
+      "key": "00000000000000000000000000000000",
+      "input": "0000010000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0057",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 17",
+      "key": "00000000000000000000000000000000",
+      "input": "0000020000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0058",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 18",
+      "key": "00000000000000000000000000000000",
+      "input": "0000040000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0059",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 19",
+      "key": "00000000000000000000000000000000",
+      "input": "0000080000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0060",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 20",
+      "key": "00000000000000000000000000000000",
+      "input": "0000100000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0061",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 21",
+      "key": "00000000000000000000000000000000",
+      "input": "0000200000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0062",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 22",
+      "key": "00000000000000000000000000000000",
+      "input": "0000400000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0063",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 23",
+      "key": "00000000000000000000000000000000",
+      "input": "0000800000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0064",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 24",
+      "key": "00000000000000000000000000000000",
+      "input": "0000000100000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0065",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 25",
+      "key": "00000000000000000000000000000000",
+      "input": "0000000200000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0066",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 26",
+      "key": "00000000000000000000000000000000",
+      "input": "0000000400000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0067",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 27",
+      "key": "00000000000000000000000000000000",
+      "input": "0000000800000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0068",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 28",
+      "key": "00000000000000000000000000000000",
+      "input": "0000001000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0069",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 29",
+      "key": "00000000000000000000000000000000",
+      "input": "0000002000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0070",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 30",
+      "key": "00000000000000000000000000000000",
+      "input": "0000004000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0071",
+      "category": "chosen_input",
+      "description": "Single-bit plaintext difference at position 31",
+      "key": "00000000000000000000000000000000",
+      "input": "0000008000000000",
+      "expected_behavior": "avalanche_approximately_half_bits_differ",
+      "security_relevance": "diffusion quality measurement"
+    },
+    {
+      "id": "HV-0072",
+      "category": "state_manipulation",
+      "description": "IV/nonce pattern: 0000000000000000...",
+      "key": "00000000000000000000000000000000",
+      "iv": "0000000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "produce_valid_output",
+      "security_relevance": "IV boundary conditions"
+    },
+    {
+      "id": "HV-0073",
+      "category": "state_manipulation",
+      "description": "IV/nonce pattern: ffffffffffffffff...",
+      "key": "00000000000000000000000000000000",
+      "iv": "ffffffffffffffff",
+      "input": "0000000000000000",
+      "expected_behavior": "produce_valid_output",
+      "security_relevance": "IV boundary conditions"
+    },
+    {
+      "id": "HV-0074",
+      "category": "state_manipulation",
+      "description": "IV/nonce pattern: 0100000000000000...",
+      "key": "00000000000000000000000000000000",
+      "iv": "0100000000000000",
+      "input": "0000000000000000",
+      "expected_behavior": "produce_valid_output",
+      "security_relevance": "IV boundary conditions"
+    },
+    {
+      "id": "HV-0075",
+      "category": "resource_exhaustion",
+      "description": "Maximum counter value (CTR mode wraparound)",
+      "key": "00000000000000000000000000000000",
+      "counter": "ffffffffffffffff",
+      "input": "0000000000000000",
+      "expected_behavior": "handle_counter_overflow",
+      "security_relevance": "counter reuse after wraparound"
+    },
+    {
+      "id": "HV-0076",
+      "category": "protocol_violation",
+      "description": "Nonce reuse with different messages",
+      "key": "00000000000000000000000000000000",
+      "nonce": "00000000",
+      "message_1": "0000000000000000",
+      "message_2": "ffffffffffffffff",
+      "expected_behavior": "detectable_keystream_reuse",
+      "security_relevance": "nonce misuse resistance"
+    }
+  ]
+}

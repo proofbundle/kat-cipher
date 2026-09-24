@@ -1,0 +1,274 @@
+{
+  "algorithm": "GOST-Kuznyechik-MGM",
+  "version": "1.0.0",
+  "generated": "2026-09-24T00:00:00Z",
+  "purpose": "Hostile test vectors",
+  "categories": {
+    "malformed_input": [
+      {
+        "id": "gost-kuznyechik-mgm-h-001",
+        "description": "Truncated key",
+        "key": "00000000000000000000000000000000000000000000000000000000000000",
+        "expected": "REJECT_INVALID_KEY_LENGTH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-002",
+        "description": "Extended key",
+        "key": "000000000000000000000000000000000000000000000000000000000000000000",
+        "expected": "REJECT_INVALID_KEY_LENGTH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-003",
+        "description": "Truncated nonce",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "000000000000000000000000000000",
+        "expected": "REJECT_INVALID_NONCE_LENGTH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-004",
+        "description": "Empty nonce",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "",
+        "expected": "REJECT_INVALID_NONCE_LENGTH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-005",
+        "description": "Truncated tag",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "00000000000000000000000000000000",
+        "tag": "000000000000000000000000000000",
+        "expected": "REJECT_INVALID_TAG_LENGTH"
+      }
+    ],
+    "boundary_conditions": [
+      {
+        "id": "gost-kuznyechik-mgm-h-010",
+        "description": "Zero-length plaintext+AAD",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "00000000000000000000000000000000",
+        "expected": "VALID_EMPTY"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-011",
+        "description": "Max plaintext (2^20)",
+        "key": "0101010101010101010101010101010101010101010101010101010101010101",
+        "nonce": "01010101010101010101010101010101",
+        "plaintext_length": 1048576,
+        "expected": "VALID_LARGE"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-012",
+        "description": "Nonce reuse",
+        "key": "abababababababababababababababababababababababababababababababab",
+        "nonce_1": "01010101010101010101010101010101",
+        "nonce_2": "01010101010101010101010101010101",
+        "expected": "WARNING_NONCE_REUSE"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-013",
+        "description": "All-0xFF key",
+        "key": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "nonce": "00000000000000000000000000000000",
+        "expected": "VALID"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-014",
+        "description": "All-0xFF nonce",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "ffffffffffffffffffffffffffffffff",
+        "expected": "VALID"
+      }
+    ],
+    "known_attacks": [
+      {
+        "id": "gost-kuznyechik-mgm-h-020",
+        "description": "Nonce reuse key recovery",
+        "attack": "nonce_reuse",
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nonce": "00000000000000000000000000000000",
+        "expected": "DETECTED_NONCE_REUSE"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-021",
+        "description": "Tag forgery",
+        "key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "nonce": "01010101010101010101010101010101",
+        "forged_tag": "deadbeef000000000000000000000000",
+        "expected": "REJECT_FORGERY"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-022",
+        "description": "Ciphertext bit-flip",
+        "key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "nonce": "02020202020202020202020202020202",
+        "plaintext": "48656c6c6f",
+        "expected": "REJECT_MODIFIED_CIPHERTEXT"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-023",
+        "description": "AAD bit-flip",
+        "key": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "nonce": "03030303030303030303030303030303",
+        "aad": "0102030405",
+        "expected": "REJECT_MODIFIED_AAD"
+      }
+    ],
+    "related_keys": [
+      {
+        "id": "gost-kuznyechik-mgm-h-030",
+        "description": "Single-bit key diff (pos 0)",
+        "key_1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "key_2": "0100000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "00000000000000000000000000000000",
+        "expected": "DIFFERENT_OUTPUT"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-031",
+        "description": "Single-bit key diff (last)",
+        "key_1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "key_2": "0000000000000000000000000000000000000000000000000000000000000001",
+        "nonce": "00000000000000000000000000000000",
+        "expected": "DIFFERENT_OUTPUT"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-032",
+        "description": "Complementary keys",
+        "key_1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "key_2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "nonce": "00000000000000000000000000000000",
+        "expected": "DIFFERENT_OUTPUT"
+      }
+    ],
+    "chosen_input": [
+      {
+        "id": "gost-kuznyechik-mgm-h-040",
+        "description": "All-zero plaintext",
+        "key": "4242424242424242424242424242424242424242424242424242424242424242",
+        "nonce": "37373737373737373737373737373737",
+        "plaintext": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "expected": "VALID"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-041",
+        "description": "All-0xFF plaintext",
+        "key": "4242424242424242424242424242424242424242424242424242424242424242",
+        "nonce": "37373737373737373737373737373737",
+        "plaintext": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "expected": "VALID"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-042",
+        "description": "Alternating pattern",
+        "key": "4242424242424242424242424242424242424242424242424242424242424242",
+        "nonce": "37373737373737373737373737373737",
+        "plaintext": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+        "expected": "VALID"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-043",
+        "description": "Sequential bytes",
+        "key": "4242424242424242424242424242424242424242424242424242424242424242",
+        "nonce": "37373737373737373737373737373737",
+        "plaintext": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+        "expected": "VALID"
+      }
+    ],
+    "state_manipulation": [
+      {
+        "id": "gost-kuznyechik-mgm-h-050",
+        "description": "Modify ciphertext byte",
+        "key": "1111111111111111111111111111111111111111111111111111111111111111",
+        "nonce": "22222222222222222222222222222222",
+        "plaintext": "deadbeefcafebabe",
+        "modification": "flip_byte_at_0",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-051",
+        "description": "Swap ciphertext bytes",
+        "key": "1111111111111111111111111111111111111111111111111111111111111111",
+        "nonce": "22222222222222222222222222222222",
+        "plaintext": "0102030405060708",
+        "modification": "swap_bytes_0_4",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-052",
+        "description": "Truncate ciphertext",
+        "key": "1111111111111111111111111111111111111111111111111111111111111111",
+        "nonce": "22222222222222222222222222222222",
+        "plaintext": "0102030405060708",
+        "modification": "truncate_last_4",
+        "expected": "DECRYPT_FAIL_OR_TRUNCATED"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-053",
+        "description": "Tag reuse across messages",
+        "key": "3333333333333333333333333333333333333333333333333333333333333333",
+        "nonce": "44444444444444444444444444444444",
+        "plaintext_1": "aaaa",
+        "plaintext_2": "bbbb",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      }
+    ],
+    "resource_exhaustion": [
+      {
+        "id": "gost-kuznyechik-mgm-h-060",
+        "description": "1MB AAD",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "00000000000000000000000000000000",
+        "aad_length": 1048576,
+        "expected": "VALID_PERFORMANCE_TEST"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-061",
+        "description": "10000 iterations",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "iterations": 10000,
+        "expected": "NO_STATE_LEAKAGE"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-062",
+        "description": "Max nonce",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "ffffffffffffffffffffffffffffffff",
+        "expected": "VALID"
+      }
+    ],
+    "protocol_violations": [
+      {
+        "id": "gost-kuznyechik-mgm-h-070",
+        "description": "Wrong key decrypt",
+        "encrypt_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decrypt_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "nonce": "00000000000000000000000000000000",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-071",
+        "description": "Wrong nonce decrypt",
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "encrypt_nonce": "01010101010101010101010101010101",
+        "decrypt_nonce": "02020202020202020202020202020202",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-072",
+        "description": "Swapped AAD",
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nonce": "00000000000000000000000000000000",
+        "encrypt_aad": "original",
+        "decrypt_aad": "modified",
+        "expected": "DECRYPT_FAIL_TAG_MISMATCH"
+      },
+      {
+        "id": "gost-kuznyechik-mgm-h-073",
+        "description": "Zero tag",
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "nonce": "00000000000000000000000000000000",
+        "tag": "00000000000000000000000000000000",
+        "expected": "REJECT_UNLESS_ACCIDENTAL"
+      }
+    ]
+  }
+}
