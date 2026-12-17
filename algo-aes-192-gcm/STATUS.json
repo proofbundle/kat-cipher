@@ -1,0 +1,23 @@
+{
+ "folder": "algo-aes-192-gcm",
+ "family": "CIPHER",
+ "python_ground_truth": "computed",
+ "standard_vector_count": 0,
+ "repeated_byte_filler_count": 0,
+ "hostile_file_count": 2,
+ "hostile_files": [
+  {
+   "file": "aes-192-gcm-hostile-vectors.json",
+   "entries": 32,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "Truncated key (one byte short)"
+  },
+  {
+   "file": "aes-192-gcm_hostile.json",
+   "entries": 5,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "All-zero key"
+  }
+ ],
+ "verifiable_in_folder": true
+}
